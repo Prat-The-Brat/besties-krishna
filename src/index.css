@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;800&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #080808;
+  --fg: #e8e8e8;
+  --muted: #555;
+  --green: #00ff9d;
+  --red: #ff4d6d;
+  --cyan: #00f2ff;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Scanlines */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ───── ACT 1: BOOT ───── */
+.boot-terminal {
+  width: 90%;
+  max-width: 640px;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  line-height: 2;
+}
+
+.boot-line {
+  display: flex;
+  gap: 12px;
+}
+
+.boot-prefix {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.ok {
+  color: var(--green);
+}
+
+.err {
+  color: var(--red);
+}
+
+.warn {
+  color: #f5c400;
+}
+
+.info {
+  color: var(--cyan);
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 1.1em;
+  background: var(--fg);
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ───── ACT 2: ERROR LOGS ───── */
+.error-panel {
+  width: 90%;
+  max-width: 640px;
+}
+
+.panel-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--muted);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.panel-header .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.error-entry {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: clamp(0.75rem, 1.8vw, 0.88rem);
+}
+
+.err-code {
+  color: var(--red);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  padding-top: 3px;
+}
+
+.err-msg {
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+.err-sub {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.continue-btn {
+  margin-top: 32px;
+  background: none;
+  border: 1px solid var(--muted);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+.continue-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* ───── ACT 3: BIG SORRY ───── */
+.glitch-screen {
+  position: relative;
+  text-align: center;
+  padding: 20px;
+}
+
+.sorry-label {
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.glitch-text {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(4rem, 16vw, 10rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -4px;
+  position: relative;
+  color: var(--fg);
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.glitch-text::before {
+  animation: glitch1 3s infinite;
+  color: var(--cyan);
+  left: 3px;
+}
+
+.glitch-text::after {
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  animation: glitch2 3s infinite;
+  color: var(--red);
+  left: -3px;
+}
+
+@keyframes glitch1 {
+
+  0%,
+  90%,
+  100% {
+    transform: translate(0);
+    opacity: 0;
+  }
+
+  91% {
+    transform: translate(-4px, 2px);
+    opacity: 1;
+  }
+
+  93% {
+    transform: translate(4px, -2px);
+    opacity: 1;
+  }
+
+  95% {
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch2 {
+
+  0%,
+  88%,
+  100% {
+    transform: translate(0);
+    opacity: 0;
+  }
+
+  89% {
+    transform: translate(4px, -2px);
+    opacity: 1;
+  }
+
+  92% {
+    transform: translate(-4px, 2px);
+    opacity: 1;
+  }
+
+  94% {
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+.sorry-sub {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+
+/* ───── ACT 4: SINCERE PATCH ───── */
+.patch-container {
+  width: 90%;
+  max-width: 580px;
+  text-align: center;
+}
+
+.patch-tag {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.patch-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 32px;
+}
+
+.patch-body {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 2;
+  max-width: 440px;
+  margin: 0 auto 48px;
+}
+
+.patch-body strong {
+  color: var(--fg);
+}
+
+.patch-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-accept {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--green);
+  color: #000;
+  border: none;
+  padding: 14px 36px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-accept:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn-deny {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: none;
+  color: var(--red);
+  border: 1px solid rgba(255, 77, 109, 0.5);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 14px 20px;
+}
+
+.btn-deny:hover {
+  border-color: var(--red);
+  background: rgba(255, 77, 109, 0.08);
+}
+
+/* ───── ACT 5: SUCCESS ───── */
+.success-screen {
+  text-align: center;
+  max-width: 540px;
+  padding: 20px;
+}
+
+.success-code {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--green);
+  margin-bottom: 24px;
+}
+
+.success-title {
+  font-family: var(--font-sans);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 0.95;
+  margin-bottom: 28px;
+}
+
+.success-msg {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 2;
+}
+
+.success-msg strong {
+  color: var(--fg);
+}
+
+.pulse-line {
+  margin-top: 40px;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: var(--green);
+  animation: pulse-fade 2s ease-in-out infinite;
+}
+
+@keyframes pulse-fade {
+
+  0%,
+  100% {
+    opacity: 0.2
+  }
+
+  50% {
+    opacity: 1
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .patch-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .glitch-text {
+    letter-spacing: -2px;
+  }
+}
